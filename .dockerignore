@@ -1,0 +1,8 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+outputs
+docs
+music_streaming_event_pipeline_design_events_only.xlsx

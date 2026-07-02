@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: music_events_db
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-music_events}
+      MARIADB_USER: ${DB_USER:-app}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-app_password}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -uapp -papp_password --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  app:
+    build: .
+    container_name: music_events_app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: "db"
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-music_events}
+      DB_USER: ${DB_USER:-app}
+      DB_PASSWORD: ${DB_PASSWORD:-app_password}
+      NUM_USERS: ${NUM_USERS:-100}
+      NUM_TRACKS: ${NUM_TRACKS:-200}
+      NUM_SESSIONS: ${NUM_SESSIONS:-2000}
+      RANDOM_SEED: ${RANDOM_SEED:-}
+    volumes:
+      - ./outputs:/app/outputs
+
+volumes:
+  db_data:

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated pipeline outputs
+outputs/results/*
+!outputs/results/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+
+# Local audit/submission preparation artifacts
+audit_bundle/
+audit_bundle.zip
+audit_report.md
+README_draft_music_streaming_pipeline.md
+music_streaming_event_pipeline_design_events_only.xlsx
+
+# Local logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
